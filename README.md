@@ -27,8 +27,8 @@ A modern, responsive AI chatbot application powered by Google's Gemini API. Feat
 
 1.  **Clone the repository:**
     ```bash
-    git clone https://github.com/yourusername/spreeda-chatbot.git
-    cd spreeda-chatbot
+    git clone https://github.com/yourusername/spreeda.git
+    cd spreeda
     ```
 
 2.  **Install dependencies:**
