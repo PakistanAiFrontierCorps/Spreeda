@@ -12,7 +12,7 @@ function App() {
   const [nextTabId, setNextTabId] = useState(2);
   const [isLoading, setIsLoading] = useState(false);
   const [apiKey, setApiKey] = useState('');
-  const [selectedModel, setSelectedModel] = useState('gemini-2.0-flash-exp');
+  const [selectedModel, setSelectedModel] = useState('gemini-2.0-flash');
   const [showApiKeyModal, setShowApiKeyModal] = useState(false);
 
   // Load API key and model from localStorage on mount
@@ -21,13 +21,25 @@ function App() {
     const savedModel = localStorage.getItem('gemini_model');
 
     if (savedModel) {
-      setSelectedModel(savedModel);
+      const modelExists = AVAILABLE_MODELS.some(m => m.id === savedModel);
+      if (modelExists) {
+        setSelectedModel(savedModel);
+      } else {
+        // Fallback if saved model is no longer available
+        setSelectedModel('gemini-2.0-flash');
+        localStorage.setItem('gemini_model', 'gemini-2.0-flash');
+      }
     }
 
     if (savedApiKey) {
       setApiKey(savedApiKey);
       try {
-        initializeGemini(savedApiKey, savedModel || 'gemini-2.0-flash-exp');
+        // Use the model we just validated/set (but we can't read state immediately, so recalc)
+        const modelToUse = savedModel && AVAILABLE_MODELS.some(m => m.id === savedModel)
+          ? savedModel
+          : 'gemini-2.0-flash';
+
+        initializeGemini(savedApiKey, modelToUse);
       } catch (error) {
         console.error('Failed to initialize Gemini:', error);
       }

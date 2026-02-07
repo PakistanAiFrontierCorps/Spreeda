@@ -4,32 +4,16 @@ let genAI = null;
 let model = null;
 
 // Available Gemini models
+// Available Gemini models
 export const AVAILABLE_MODELS = [
-  { id: 'gemini-3-flash-preview', name: 'Gemini 3 Flash (Preview)', description: 'Latest Gemini 3 preview' },
-  { id: 'gemini-3-pro-image-preview', name: 'Gemini 3 Pro Image (Preview)', description: 'Image-focused Gemini 3' },
-  { id: 'gemini-2.5-pro', name: 'Gemini 2.5 Pro', description: 'Most capable 2.5 model' },
-  { id: 'gemini-2.5-flash', name: 'Gemini 2.5 Flash', description: 'Fast 2.5 model' },
-  { id: 'gemini-2.5-flash-preview-09-2025', name: 'Gemini 2.5 Flash Preview (Sep 2025)', description: 'Preview variant' },
-  { id: 'gemini-2.5-flash-lite', name: 'Gemini 2.5 Flash Lite', description: 'Lightweight variant' },
-  { id: 'gemini-2.5-flash-lite-preview-09-2025', name: 'Gemini 2.5 Flash Lite Preview', description: 'Lite preview' },
-  { id: 'gemini-2.5-flash-native-audio-preview-12-2025', name: 'Gemini 2.5 Flash Audio', description: 'Audio-focused' },
-  { id: 'gemini-2.5-flash-image', name: 'Gemini 2.5 Flash Image', description: 'Image generation' },
-  { id: 'gemini-2.5-flash-preview-tts', name: 'Gemini 2.5 Flash TTS', description: 'Text-to-speech' },
-  { id: 'gemini-2.5-pro-preview-tts', name: 'Gemini 2.5 Pro TTS', description: 'Pro text-to-speech' },
-  { id: 'gemini-2.0-flash', name: 'Gemini 2.0 Flash', description: 'Stable 2.0 flash' },
-  { id: 'gemini-2.0-flash-lite', name: 'Gemini 2.0 Flash Lite', description: 'Lightweight 2.0' },
-  { id: 'imagen-4.0-generate-001', name: 'Imagen 4.0', description: 'Image generation' },
-  { id: 'imagen-4.0-ultra-generate-001', name: 'Imagen 4.0 Ultra', description: 'Ultra quality images' },
-  { id: 'imagen-4.0-fast-generate-001', name: 'Imagen 4.0 Fast', description: 'Fast image gen' },
-  { id: 'gemini-embedding-001', name: 'Gemini Embedding', description: 'Text embeddings' },
-  { id: 'gemini-robotics-er-1.5-preview', name: 'Gemini Robotics ER 1.5', description: 'Robotics preview' },
-  { id: 'gemini-2.5-computer-use-preview-10-2025', name: 'Gemini 2.5 Computer Use', description: 'Computer control' },
-  { id: 'gemma-3', name: 'Gemma 3', description: 'Open model' },
-  { id: 'gemma-3n', name: 'Gemma 3N', description: 'Nano variant' },
+  { id: 'gemini-3-flash-preview', name: 'Gemini 3 Flash (Preview)', description: 'Latest Preview' },
+  { id: 'gemini-2.5-flash', name: 'Gemini 2.5 Flash', description: 'Fast & Efficient' },
+  { id: 'gemini-2.5-flash-preview-09-2025', name: 'Gemini 2.5 Flash (Preview)', description: 'Preview 09-2025' },
+  { id: 'gemini-2.0-flash', name: 'Gemini 2.0 Flash', description: 'Stable Flash' },
 ];
 
 // Initialize the Gemini API
-export const initializeGemini = (apiKey, modelId = 'gemini-1.5-pro') => {
+export const initializeGemini = (apiKey, modelId = 'gemini-2.0-flash') => {
   if (!apiKey) {
     throw new Error('API key is required');
   }
