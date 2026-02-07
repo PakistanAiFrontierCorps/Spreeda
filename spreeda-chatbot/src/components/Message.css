@@ -1,0 +1,127 @@
+.message {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-lg);
+    border-radius: var(--radius-lg);
+    margin-bottom: var(--spacing-md);
+    animation: fadeIn var(--transition-base) ease-out;
+    transition: all var(--transition-base);
+}
+
+.message:hover {
+    background: var(--bg-hover);
+}
+
+.message-user {
+    background: var(--bg-tertiary);
+    border-left: 3px solid var(--accent-primary);
+}
+
+.message-ai {
+    background: var(--bg-secondary);
+    border-left: 3px solid var(--accent-secondary);
+}
+
+.message-header {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+}
+
+.message-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.message-user .message-avatar {
+    background: var(--accent-gradient);
+    color: white;
+}
+
+.message-ai .message-avatar {
+    background: linear-gradient(135deg, #8b5cf6 0%, #a855f7 100%);
+    color: white;
+}
+
+.message-avatar svg {
+    width: 18px;
+    height: 18px;
+}
+
+.message-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    flex: 1;
+}
+
+.message-sender {
+    font-weight: 600;
+    font-size: 0.875rem;
+    color: var(--text-primary);
+}
+
+.message-time {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+
+.message-copy {
+    width: 32px;
+    height: 32px;
+    border-radius: var(--radius-md);
+    background: transparent;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: all var(--transition-fast);
+}
+
+.message:hover .message-copy {
+    opacity: 1;
+}
+
+.message-copy:hover {
+    background: var(--bg-hover);
+    color: var(--text-primary);
+}
+
+.message-copy svg {
+    width: 16px;
+    height: 16px;
+}
+
+.message-content {
+    color: var(--text-primary);
+    line-height: 1.6;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    padding-left: 40px;
+}
+
+/* Loading animation for AI messages */
+.message-ai.loading .message-content::after {
+    content: '●';
+    animation: pulse 1.5s ease-in-out infinite;
+    margin-left: 4px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .message {
+        padding: var(--spacing-md);
+    }
+
+    .message-content {
+        padding-left: 0;
+        margin-top: var(--spacing-sm);
+    }
+}
